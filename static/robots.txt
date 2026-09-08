@@ -1,3 +1,4 @@
-# allow crawling everything by default
+# Allow crawling the public portfolio; keep the admin CMS out of search results.
 User-agent: *
-Disallow:
+Disallow: /admin
+Sitemap: /sitemap.xml
