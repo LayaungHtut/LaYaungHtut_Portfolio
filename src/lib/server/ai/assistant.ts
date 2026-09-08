@@ -49,18 +49,24 @@ export async function answerQuestion(question: string): Promise<string> {
 	}
 
 	try {
-		const response = await fetch('https://api.anthropic.com/v1/messages', {
+		// OpenRouter exposes an OpenAI-compatible chat completions endpoint in
+		// front of many providers (Anthropic, OpenAI, Meta, etc.) behind one key.
+		const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
 			method: 'POST',
 			headers: {
 				'content-type': 'application/json',
-				'x-api-key': env.AI_API_KEY,
-				'anthropic-version': '2023-06-01'
+				authorization: `Bearer ${env.AI_API_KEY}`,
+				// Optional but recommended by OpenRouter for attribution/rate-limit tiers.
+				'HTTP-Referer': env.PUBLIC_SITE_URL || 'http://localhost:5173',
+				'X-Title': 'La Yaung Htut — Ask La Yaung'
 			},
 			body: JSON.stringify({
-				model: env.AI_MODEL || 'claude-sonnet-5',
+				model: env.AI_MODEL || 'anthropic/claude-sonnet-4.5',
 				max_tokens: 300,
-				system: buildSystemPrompt(knowledgeBlock, faqBlock),
-				messages: [{ role: 'user', content: trimmed }]
+				messages: [
+					{ role: 'system', content: buildSystemPrompt(knowledgeBlock, faqBlock) },
+					{ role: 'user', content: trimmed }
+				]
 			})
 		});
 
@@ -68,8 +74,10 @@ export async function answerQuestion(question: string): Promise<string> {
 			throw new AiUnavailableError(`AI provider returned ${response.status}`);
 		}
 
-		const data = (await response.json()) as { content?: { type: string; text?: string }[] };
-		const text = data.content?.find((c) => c.type === 'text')?.text?.trim();
+		const data = (await response.json()) as {
+			choices?: { message?: { content?: string } }[];
+		};
+		const text = data.choices?.[0]?.message?.content?.trim();
 		return text || FALLBACK_ANSWER;
 	} catch {
 		// Never leak provider errors to the client; degrade gracefully.

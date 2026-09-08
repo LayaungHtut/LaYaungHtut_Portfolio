@@ -4,10 +4,24 @@ vi.mock('$env/dynamic/private', () => ({ env: {} })); // no AI_API_KEY -> keywor
 
 vi.mock('$lib/server/db/repositories/content', () => ({
 	listPublishedAiKnowledge: vi.fn(async () => [
-		{ id: 1, title: 'Live Polling Platform', category: 'Projects', content: 'La Yaung built a real-time polling app.', priority: 1, published: true }
+		{
+			id: 1,
+			title: 'Live Polling Platform',
+			category: 'Projects',
+			content: 'La Yaung built a real-time polling app.',
+			priority: 1,
+			published: true
+		}
 	]),
 	listPublishedFaqs: vi.fn(async () => [
-		{ id: 1, question: 'What is YOUTHs?', answer: 'YOUTHs is a youth empowerment initiative.', category: null, order: 0, published: true }
+		{
+			id: 1,
+			question: 'What is YOUTHs?',
+			answer: 'YOUTHs is a youth empowerment initiative.',
+			category: null,
+			order: 0,
+			published: true
+		}
 	])
 }));
 

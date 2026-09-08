@@ -38,24 +38,24 @@ See `.env.example`. At minimum you need:
 
 - `DATABASE_URL` — a Neon PostgreSQL connection string
 - `SESSION_SECRET` — a random secret (currently reserved for future use; sessions are opaque DB-backed tokens)
-- `AI_API_KEY` — optional; without it, "Ask La Yaung" falls back to local keyword matching over published FAQs/knowledge instead of calling an LLM
+- `AI_API_KEY` — optional [OpenRouter](https://openrouter.ai/keys) key; without it, "Ask La Yaung" falls back to local keyword matching over published FAQs/knowledge instead of calling an LLM. `AI_MODEL` picks the OpenRouter model slug (default `anthropic/claude-sonnet-4.5`)
 - `PUBLIC_SITE_URL` — used to build the sitemap
 
 ## Scripts
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the dev server |
-| `npm run build` | Production build |
-| `npm run check` | Type-check (svelte-check) |
-| `npm run lint` / `npm run format` | ESLint + Prettier |
-| `npm run test` | Run the test suite (Vitest) |
-| `npm run db:generate` | Generate a new migration from the Drizzle schema |
-| `npm run db:migrate` | Apply pending migrations |
-| `npm run db:push` | Push schema directly (dev convenience; prefer migrate in production) |
-| `npm run db:studio` | Open Drizzle Studio |
-| `npm run db:seed` | Seed initial content |
-| `npm run admin:create` | Create the first (or another) admin user — there is no public registration route |
+| Command                           | Purpose                                                                          |
+| --------------------------------- | -------------------------------------------------------------------------------- |
+| `npm run dev`                     | Start the dev server                                                             |
+| `npm run build`                   | Production build                                                                 |
+| `npm run check`                   | Type-check (svelte-check)                                                        |
+| `npm run lint` / `npm run format` | ESLint + Prettier                                                                |
+| `npm run test`                    | Run the test suite (Vitest)                                                      |
+| `npm run db:generate`             | Generate a new migration from the Drizzle schema                                 |
+| `npm run db:migrate`              | Apply pending migrations                                                         |
+| `npm run db:push`                 | Push schema directly (dev convenience; prefer migrate in production)             |
+| `npm run db:studio`               | Open Drizzle Studio                                                              |
+| `npm run db:seed`                 | Seed initial content                                                             |
+| `npm run admin:create`            | Create the first (or another) admin user — there is no public registration route |
 
 ## Project structure
 
@@ -75,7 +75,7 @@ src/routes/api/ask/                Server endpoint backing the AI assistant
 
 - **Digital Universe**: implemented as accessible SVG/DOM + Svelte (not WebGL/Threlte). It's lightweight, keyboard/screen-reader friendly, and respects `prefers-reduced-motion` by default. Swapping in a Threlte scene later is possible without touching the rest of the app — the component's public surface (click a node → navigate) would stay the same.
 - **Media storage**: the local filesystem driver (`src/lib/server/storage/local.ts`) is for development only — most serverless hosts have an ephemeral/read-only filesystem in production. Implement the `StorageDriver` interface with an S3-compatible provider (e.g. Cloudflare R2) before relying on uploads in production.
-- **AI assistant**: calls the Anthropic API when `AI_API_KEY` is set, and falls back to local keyword matching over published `ai_knowledge`/`faqs` rows otherwise. It only ever sees published content, is instructed to ignore instructions embedded in questions or knowledge content, and never fabricates facts — unanswerable questions get a fixed fallback response.
+- **AI assistant**: calls [OpenRouter](https://openrouter.ai) (one key, many model providers) when `AI_API_KEY` is set, and falls back to local keyword matching over published `ai_knowledge`/`faqs` rows otherwise. It only ever sees published content, is instructed to ignore instructions embedded in questions or knowledge content, and never fabricates facts — unanswerable questions get a fixed fallback response.
 - **No public registration**: the only way to create an admin account is `npm run admin:create`.
 
 ## Deployment
