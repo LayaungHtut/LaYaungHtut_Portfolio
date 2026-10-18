@@ -8,6 +8,20 @@
       "when": 1788853285857,
       "tag": "0000_tricky_quasar",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790346567710,
+      "tag": "0001_github_repos",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792255242923,
+      "tag": "0002_github_readme",
+      "breakpoints": true
     }
   ]
 }

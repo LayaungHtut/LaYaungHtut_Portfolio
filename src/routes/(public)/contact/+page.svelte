@@ -84,6 +84,11 @@
 						>
 					</li>
 				{/each}
+				<li>
+					<a href="/La_Yaung_Htut_CV.pdf" download class="text-sm text-paper/70 hover:text-accent"
+						>Download CV</a
+					>
+				</li>
 			</ul>
 		</div>
 	{/if}

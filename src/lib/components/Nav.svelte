@@ -15,8 +15,20 @@
 
 <header class="sticky top-0 z-40 border-b border-white/10 bg-ink/80 backdrop-blur">
 	<nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4" aria-label="Primary">
-		<a href="/" class="font-display text-lg font-semibold tracking-tight text-paper">
-			LA YAUNG HTUT
+		<a
+			href="/"
+			class="flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-paper transition hover:text-accent sm:gap-3"
+			aria-label="La Yaung Htut — Home"
+		>
+			<img
+				src="/lyh_symbol_reversed.svg"
+				alt=""
+				aria-hidden="true"
+				class="h-7 w-7 shrink-0 sm:h-8 sm:w-8"
+				width="32"
+				height="32"
+			/>
+			<span>La Yaung Htut</span>
 		</a>
 
 		<button
@@ -42,6 +54,14 @@
 					</a>
 				</li>
 			{/each}
+			<li>
+				<a
+					href="/La_Yaung_Htut_CV.pdf"
+					download
+					class="rounded-full border border-accent/40 px-3 py-1.5 text-sm text-accent transition hover:bg-accent/10"
+					>CV ↓</a
+				>
+			</li>
 		</ul>
 	</nav>
 
@@ -58,6 +78,11 @@
 					</a>
 				</li>
 			{/each}
+			<li>
+				<a href="/La_Yaung_Htut_CV.pdf" download class="block py-2 text-sm text-accent"
+					>Download CV</a
+				>
+			</li>
 		</ul>
 	{/if}
 </header>

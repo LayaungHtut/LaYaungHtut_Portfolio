@@ -10,6 +10,8 @@ import {
 	pgTable,
 	pgEnum,
 	serial,
+	bigint,
+	jsonb,
 	text,
 	varchar,
 	boolean,
@@ -428,6 +430,54 @@ export const contactMessages = pgTable('contact_messages', {
 });
 
 // ---------------------------------------------------------------------------
+// GitHub repositories (synced from the GitHub API, curated in the admin)
+// ---------------------------------------------------------------------------
+
+/**
+ * One row per GitHub repository. GitHub-owned fields are overwritten on every
+ * sync; curation fields (`visible`, `featured`, `customDescription`, `order`)
+ * are only ever changed from the admin, so a re-sync never undoes curation.
+ */
+export const githubRepos = pgTable(
+	'github_repos',
+	{
+		id: serial('id').primaryKey(),
+		githubId: bigint('github_id', { mode: 'number' }).notNull(),
+		name: varchar('name', { length: 255 }).notNull(),
+		fullName: varchar('full_name', { length: 255 }).notNull(),
+		htmlUrl: text('html_url').notNull(),
+		homepage: text('homepage'),
+		description: text('description'),
+		language: varchar('language', { length: 100 }),
+		/** Bytes of code per language, as returned by GitHub's /languages endpoint. */
+		languages: jsonb('languages').$type<Record<string, number>>().notNull().default({}),
+		topics: jsonb('topics').$type<string[]>().notNull().default([]),
+		stars: integer('stars').notNull().default(0),
+		forks: integer('forks').notNull().default(0),
+		isFork: boolean('is_fork').notNull().default(false),
+		isArchived: boolean('is_archived').notNull().default(false),
+		/** Commits authored by the account in the last year (requires GITHUB_TOKEN). */
+		commitCount: integer('commit_count').notNull().default(0),
+		pushedAt: timestamp('pushed_at', { withTimezone: true }),
+		repoCreatedAt: timestamp('repo_created_at', { withTimezone: true }),
+		/** README as HTML, rendered and sanitized by GitHub; null when the repo has none. */
+		readmeHtml: text('readme_html'),
+		/** Set when a repo no longer appears on GitHub; kept so curation isn't lost. */
+		missing: boolean('missing').notNull().default(false),
+
+		visible: boolean('visible').notNull().default(false),
+		featured: boolean('featured').notNull().default(false),
+		customDescription: text('custom_description'),
+		order: integer('order').notNull().default(0),
+		syncedAt: timestamp('synced_at', { withTimezone: true }).notNull().defaultNow()
+	},
+	(t) => [
+		uniqueIndex('github_repos_github_id_idx').on(t.githubId),
+		index('github_repos_visible_idx').on(t.visible, t.order)
+	]
+);
+
+// ---------------------------------------------------------------------------
 // Relations
 // ---------------------------------------------------------------------------
 
@@ -504,3 +554,5 @@ export type Media = typeof media.$inferSelect;
 export type SiteSetting = typeof siteSettings.$inferSelect;
 export type Profile = typeof profile.$inferSelect;
 export type Hero = typeof hero.$inferSelect;
+export type GithubRepo = typeof githubRepos.$inferSelect;
+export type NewGithubRepo = typeof githubRepos.$inferInsert;

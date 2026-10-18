@@ -1,71 +1,50 @@
-export type BrainLobe =
-	'nucleus' | 'frontal' | 'left-hemisphere' | 'right-hemisphere' | 'temporal' | 'occipital';
-
-export interface GitHubRepo {
-	id: number;
-	name: string;
-	fullName: string;
-	htmlUrl: string;
-	description: string | null;
-	fork: boolean;
-	createdAt: string;
-	updatedAt: string;
-	pushedAt: string;
-	language: string | null;
-	stars: number;
-	forks: number;
-	openIssues: number;
-	topics: string[];
-	size: number;
+/** Contribution totals for the last year, stored as a JSON site setting after each sync. */
+export interface ContributionSnapshot {
+	totalContributions: number;
+	commits: number;
+	pullRequests: number;
+	issues: number;
+	reviews: number;
+	/** Contributions to private repos (counted, but without detail). */
+	restricted: number;
+	/** One entry per day, oldest first. */
+	calendar: Array<{ date: string; count: number }>;
+	fetchedAt: string;
 }
 
-export interface NeuralNode {
+export type SkillNodeKind = 'core' | 'skill' | 'repo';
+
+export interface SkillNode {
 	id: string;
-	name: string;
-	repo: GitHubRepo;
-	x: number;
-	y: number;
-	vx: number;
-	vy: number;
-	radius: number;
+	kind: SkillNodeKind;
+	label: string;
+	/** 0–1, drives node size. */
+	weight: number;
 	color: string;
-	pulsePhase: number;
-	activityLevel: number;
-	lobe: BrainLobe;
-	targetX: number;
-	targetY: number;
-	caseStudySlug?: string;
-	isRecentPush?: boolean;
+	/** Skill nodes: share of all code bytes across visible repos (0–1). */
+	share?: number;
+	/** Repo nodes. */
+	url?: string;
+	description?: string | null;
+	commits?: number;
+	stars?: number;
+	pushedAt?: string | null;
 }
 
-export interface SynapseLink {
-	id: string;
+export interface SkillLink {
 	source: string;
 	target: string;
+	/** 0–1, drives stroke width. */
 	strength: number;
-	reason: 'language' | 'cluster' | 'timeline' | 'inter-hemisphere';
-	curvature: number;
 }
 
-export interface ActionPotential {
-	id: string;
-	sourceId: string;
-	targetId: string;
-	progress: number;
-	speed: number;
-	size: number;
-	color: string;
-}
-
-export interface NeuralGraphData {
-	nodes: NeuralNode[];
-	links: SynapseLink[];
+export interface SkillGraphData {
+	nodes: SkillNode[];
+	links: SkillLink[];
 	stats: {
-		totalNeurons: number;
-		totalSynapses: number;
-		dominantLanguage: string;
-		lastPushedRepo: string;
-		lastPushedAt: string;
+		repos: number;
+		skills: number;
+		commits: number;
+		topSkill: string | null;
 	};
-	lastFetched: string;
 }

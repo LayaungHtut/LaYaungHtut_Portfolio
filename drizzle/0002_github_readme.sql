@@ -1,0 +1,1 @@
+ALTER TABLE "github_repos" ADD COLUMN IF NOT EXISTS "readme_html" text;

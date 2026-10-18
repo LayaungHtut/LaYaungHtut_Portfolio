@@ -59,6 +59,22 @@
 	const centerPct = (center / box) * 100;
 
 	let focused = $state<string | null>(null);
+
+	// Orbit rotation in degrees; stays 0 under reduced motion.
+	let spin = $state(0);
+	$effect(() => {
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		let raf = 0;
+		let last = performance.now();
+		const tick = (now: number) => {
+			// pause while a node is hovered/focused so it's easy to click
+			if (!focused) spin = (spin + ((now - last) / 1000) * 6) % 360;
+			last = now;
+			raf = requestAnimationFrame(tick);
+		};
+		raf = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(raf);
+	});
 </script>
 
 <div class="mx-auto max-w-xl">
@@ -70,7 +86,7 @@
 			class="absolute inset-0 h-full w-full"
 		>
 			{#each nodes as node (node.label)}
-				{@const pos = position(node.angle)}
+				{@const pos = position(node.angle + spin)}
 				<line
 					x1={center}
 					y1={center}
@@ -91,7 +107,7 @@
 		</div>
 
 		{#each nodes as node (node.label)}
-			{@const pos = positionPct(node.angle)}
+			{@const pos = positionPct(node.angle + spin)}
 			<button
 				type="button"
 				class="absolute flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-white/15 bg-ink-soft/80 text-center text-[11px] font-medium text-paper/80 transition hover:border-accent hover:text-accent focus-visible:border-accent"

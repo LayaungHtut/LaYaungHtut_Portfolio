@@ -3,11 +3,12 @@
  * design — this script is the only way to create an account.
  *
  * Usage: npm run admin:create -- --email you@example.com --password "..." --name "La Yaung Htut"
+ * Forgot your password? Same command plus --reset.
  */
 import 'dotenv/config';
 import { neon } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-http';
-import { eq } from 'drizzle-orm';
+import { eq, like } from 'drizzle-orm';
 import { scrypt, randomBytes } from 'node:crypto';
 import { promisify } from 'node:util';
 import * as schema from '../src/lib/server/db/schema';
@@ -50,12 +51,30 @@ async function main() {
 	const existing = await db.query.users.findFirst({
 		where: eq(schema.users.email, email.toLowerCase())
 	});
+	const passwordHash = await hashPassword(password);
+
 	if (existing) {
-		console.error(`A user with email ${email} already exists.`);
+		if (!process.argv.includes('--reset')) {
+			console.error(
+				`A user with email ${email} already exists. Add --reset to change its password.`
+			);
+			process.exit(1);
+		}
+		await db.update(schema.users).set({ passwordHash }).where(eq(schema.users.id, existing.id));
+		// Log out every old session and clear any login lockout from failed attempts.
+		await db.delete(schema.sessions).where(eq(schema.sessions.userId, existing.id));
+		await db
+			.delete(schema.loginAttempts)
+			.where(like(schema.loginAttempts.identifier, `${existing.email}:%`));
+		console.log(`Password reset for ${email}`);
+		process.exit(0);
+	}
+
+	if (process.argv.includes('--reset')) {
+		console.error(`No user with email ${email} — nothing to reset.`);
 		process.exit(1);
 	}
 
-	const passwordHash = await hashPassword(password);
 	await db.insert(schema.users).values({
 		email: email.toLowerCase(),
 		passwordHash,

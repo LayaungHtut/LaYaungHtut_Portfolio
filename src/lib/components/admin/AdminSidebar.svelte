@@ -10,6 +10,7 @@
 			label: 'Content',
 			items: [
 				{ href: '/admin/projects', label: 'Projects' },
+				{ href: '/admin/github', label: 'GitHub' },
 				{ href: '/admin/content', label: 'About / Content' },
 				{ href: '/admin/technologies', label: 'Skills' },
 				{ href: '/admin/journey', label: 'Journey' },
@@ -43,7 +44,17 @@
 	class="flex h-full w-60 flex-shrink-0 flex-col gap-6 border-r border-border bg-surface px-4 py-6"
 	aria-label="Admin"
 >
-	<a href="/admin" class="px-2 text-sm font-semibold text-gray-900">Portfolio CMS</a>
+	<a href="/admin" class="flex items-center gap-2.5 px-2 text-sm font-semibold text-gray-900">
+		<img
+			src="/lyh_symbol_primary.svg"
+			alt=""
+			aria-hidden="true"
+			class="h-5 w-5 shrink-0"
+			width="20"
+			height="20"
+		/>
+		<span>Portfolio CMS</span>
+	</a>
 
 	{#each sections as section (section.label)}
 		<div>

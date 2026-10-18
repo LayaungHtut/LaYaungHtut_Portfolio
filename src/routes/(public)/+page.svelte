@@ -1,12 +1,10 @@
 <script lang="ts">
 	import DigitalUniverse from '$lib/components/DigitalUniverse.svelte';
 	import NeuralBrainGraph from '$lib/components/NeuralBrainGraph.svelte';
+	import ContributionCalendar from '$lib/components/ContributionCalendar.svelte';
 
 	let { data } = $props();
 	const hero = $derived(data.hero);
-
-	type UniverseView = 'brain' | 'orbit';
-	let universeView = $state<UniverseView>('brain');
 </script>
 
 <svelte:head>
@@ -33,6 +31,15 @@
 
 <!-- HERO -->
 <section class="mx-auto max-w-6xl px-6 pt-20 pb-24 text-center">
+	{#if data.profile?.profileImage}
+		<img
+			src={data.profile.profileImage}
+			alt="La Yaung Htut"
+			width="112"
+			height="112"
+			class="mx-auto mb-8 h-28 w-28 rounded-full border border-white/15 object-cover"
+		/>
+	{/if}
 	{#if hero?.eyebrow}
 		<p class="font-mono text-xs tracking-[0.3em] text-accent uppercase">{hero.eyebrow}</p>
 	{/if}
@@ -63,86 +70,55 @@
 	</div>
 </section>
 
-<!-- DIGITAL UNIVERSE & NEURAL BRAIN -->
+<!-- DIGITAL UNIVERSE -->
 <section class="border-y border-white/10 bg-ink-soft/40 py-20" aria-labelledby="universe-heading">
-	<div class="mx-auto max-w-6xl px-6">
-		<div
-			class="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left"
-		>
-			<div>
-				<h2
-					id="universe-heading"
-					class="font-display text-xs tracking-[0.3em] text-accent uppercase"
-				>
-					// THE DIGITAL UNIVERSE
-				</h2>
-				<p class="mt-1 font-display text-2xl font-semibold sm:text-3xl">Neural Repository Cortex</p>
-			</div>
-
-			<!-- Switch between Brain Graph and Orbit Map -->
-			<div
-				class="flex items-center rounded-2xl border border-white/10 bg-ink-soft/90 p-1 font-mono text-xs"
-			>
-				<button
-					type="button"
-					class={`flex items-center gap-2 rounded-xl px-4 py-2 transition ${
-						universeView === 'brain'
-							? 'bg-accent font-semibold text-ink shadow-md'
-							: 'text-paper/70 hover:text-paper'
-					}`}
-					onclick={() => (universeView = 'brain')}
-				>
-					<span>🧠</span>
-					<span>Neural Brain ({data.neuralGraph?.stats.totalNeurons ?? 31})</span>
-				</button>
-				<button
-					type="button"
-					class={`flex items-center gap-2 rounded-xl px-4 py-2 transition ${
-						universeView === 'orbit'
-							? 'bg-accent font-semibold text-ink shadow-md'
-							: 'text-paper/70 hover:text-paper'
-					}`}
-					onclick={() => (universeView = 'orbit')}
-				>
-					<span>🪐</span>
-					<span>Orbit Map</span>
-				</button>
-			</div>
-		</div>
-
-		<div class="mt-10">
-			{#if universeView === 'brain'}
-				<NeuralBrainGraph initialData={data.neuralGraph} showTitle={false} />
-				<div class="mt-4 flex justify-center">
-					<a href="/work" class="font-mono text-xs text-accent transition hover:underline">
-						Explore full-screen interactive cortex on Work page →
-					</a>
-				</div>
-			{:else}
-				<DigitalUniverse />
-			{/if}
-		</div>
+	<h2
+		id="universe-heading"
+		class="text-center font-display text-sm tracking-[0.3em] text-paper/50 uppercase"
+	>
+		The Digital Universe
+	</h2>
+	<div class="mt-10">
+		<DigitalUniverse />
 	</div>
 </section>
+
+<!-- GITHUB BRAIN -->
+{#if data.graph}
+	<section class="border-b border-white/10 bg-ink-soft/40 py-20" aria-labelledby="brain-heading">
+		<div class="mx-auto max-w-6xl px-6">
+			<p class="font-mono text-xs tracking-[0.3em] text-accent uppercase">// From GitHub</p>
+			<h2 id="brain-heading" class="mt-2 font-display text-3xl font-semibold">
+				Skills & contributions
+			</h2>
+			<p class="mt-2 max-w-2xl text-paper/60">
+				Built from the code in my repositories: skills are sized by how much I've written in them,
+				projects by how many commits I've made in the last year.
+			</p>
+			<div class="mt-10"><NeuralBrainGraph graph={data.graph} /></div>
+
+			{#if data.contributions}
+				<div class="mt-10 rounded-2xl border border-white/10 p-6">
+					<p class="font-mono text-sm text-paper/70">
+						<span class="text-accent">{data.contributions.totalContributions}</span>
+						contributions in the last year
+					</p>
+					<div class="mt-4"><ContributionCalendar calendar={data.contributions.calendar} /></div>
+				</div>
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <!-- SYSTEM STATUS -->
 <section class="mx-auto max-w-4xl px-6 py-20">
 	<div class="rounded-2xl border border-white/10 bg-ink-soft/60 p-8 font-mono text-sm">
-		<div class="flex items-center justify-between">
-			<p class="text-accent">LA.YAUNG // SYSTEM STATUS</p>
-			<span class="text-xs text-paper/40">UPDATED REAL-TIME</span>
-		</div>
-		<div class="mt-6 grid gap-4 sm:grid-cols-4">
+		<p class="text-accent">LA.YAUNG // SYSTEM STATUS</p>
+		<div class="mt-4 grid gap-4 sm:grid-cols-3">
 			<div>
-				<p class="text-paper/50">CURATED WORK</p>
+				<p class="text-paper/50">PROJECTS</p>
 				<p class="text-2xl text-paper">
 					{String(data.status.activeProjects).padStart(2, '0')} ACTIVE
-				</p>
-			</div>
-			<div>
-				<p class="text-paper/50">GITHUB NEURONS</p>
-				<p class="text-2xl text-accent">
-					{data.neuralGraph?.stats.totalNeurons ?? 31}
 				</p>
 			</div>
 			<div>

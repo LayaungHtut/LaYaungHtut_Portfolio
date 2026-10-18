@@ -7,6 +7,10 @@
 	let { data, children } = $props();
 </script>
 
+<svelte:head>
+	<meta property="og:site_name" content="La Yaung Htut" />
+</svelte:head>
+
 <div class="flex min-h-screen flex-col bg-ink text-paper">
 	<a
 		href="#main"

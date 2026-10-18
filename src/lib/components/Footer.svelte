@@ -8,9 +8,25 @@
 	<div
 		class="mx-auto flex max-w-6xl flex-col gap-6 px-6 sm:flex-row sm:items-center sm:justify-between"
 	>
-		<div>
-			<p class="font-display text-paper">La Yaung Htut</p>
-			<p class="text-sm text-paper/50">Building digital things that matter.</p>
+		<div class="space-y-3">
+			<a
+				href="/"
+				aria-label="La Yaung Htut — Home"
+				class="inline-block transition hover:opacity-80"
+			>
+				<img
+					src="/lyh_symbol_reversed.svg"
+					alt=""
+					aria-hidden="true"
+					class="h-6 w-6 text-paper opacity-80"
+					width="24"
+					height="24"
+				/>
+			</a>
+			<div>
+				<p class="font-display text-paper">La Yaung Htut</p>
+				<p class="text-sm text-paper/50">Building digital things that matter.</p>
+			</div>
 		</div>
 
 		{#if socialLinks.length > 0}

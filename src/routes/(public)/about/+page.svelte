@@ -25,11 +25,38 @@
 	<meta name="description" content={data.profile?.shortBio ?? 'About La Yaung Htut.'} />
 </svelte:head>
 
-<section class="mx-auto max-w-4xl px-6 py-20">
-	<h1 class="font-display text-4xl font-semibold">Curious by default.</h1>
-	{#if data.profile?.longBio}
-		<p class="mt-6 max-w-2xl text-paper/80">{data.profile.longBio}</p>
+<section class="mx-auto flex max-w-4xl flex-col gap-10 px-6 py-20 sm:flex-row sm:items-start">
+	{#if data.profile?.profileImage}
+		<img
+			src={data.profile.profileImage}
+			alt="La Yaung Htut"
+			width="176"
+			height="176"
+			class="h-44 w-44 shrink-0 rounded-2xl border border-white/10 object-cover"
+		/>
 	{/if}
+	<div>
+		<h1 class="font-display text-4xl font-semibold">Curious by default.</h1>
+		{#if data.profile?.longBio}
+			<p class="mt-6 max-w-2xl text-paper/80">{data.profile.longBio}</p>
+		{/if}
+		<div class="mt-8 flex flex-wrap gap-3">
+			<a
+				href="/La_Yaung_Htut_CV.pdf"
+				download
+				class="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-ink">Download CV</a
+			>
+			{#each data.socialLinks.filter((l) => l.platform === 'linkedin' || l.platform === 'github') as link (link.id)}
+				<a
+					href={link.url}
+					target="_blank"
+					rel="me noopener"
+					class="rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-paper hover:border-accent hover:text-accent"
+					>{link.label}</a
+				>
+			{/each}
+		</div>
+	</div>
 </section>
 
 <!-- HOW I THINK -->

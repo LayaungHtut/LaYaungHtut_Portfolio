@@ -57,6 +57,11 @@
 					<div>
 						<h3 class="font-display text-lg font-semibold">{exp.title}</h3>
 						{#if exp.organization}<p class="text-sm text-paper/50">{exp.organization}</p>{/if}
+						{#if exp.startDate}
+							<p class="font-mono text-xs text-paper/40">
+								{exp.startDate} – {exp.endDate ?? 'Present'}
+							</p>
+						{/if}
 						{#if exp.description}<p class="mt-2 text-paper/70">{exp.description}</p>{/if}
 					</div>
 				{/each}
