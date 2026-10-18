@@ -46,6 +46,7 @@ export const actions: Actions = {
 			);
 			return { sync: result };
 		} catch (err) {
+			console.error('GitHub sync failed:', err);
 			return fail(502, { message: `Sync failed: ${(err as Error).message}` });
 		}
 	},

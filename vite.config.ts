@@ -5,6 +5,9 @@ import adapter from '@sveltejs/adapter-auto';
 import { sveltekit } from '@sveltejs/kit/vite';
 
 export default defineConfig({
+	// IPv4 loopback: Node otherwise binds `localhost` to IPv6 [::1], which VPNs often block.
+	server: { host: '127.0.0.1' },
+	preview: { host: '127.0.0.1' },
 	plugins: [
 		tailwindcss(),
 		sveltekit({
