@@ -30,58 +30,104 @@
 </svelte:head>
 
 <!-- HERO -->
-<section class="mx-auto max-w-6xl px-6 pt-20 pb-24 text-center">
-	{#if data.profile?.profileImage}
-		<img
-			src={data.profile.profileImage}
-			alt="La Yaung Htut"
-			width="112"
-			height="112"
-			class="mx-auto mb-8 h-28 w-28 rounded-full border border-white/15 object-cover"
-		/>
-	{/if}
-	{#if hero?.eyebrow}
-		<p class="font-mono text-xs tracking-[0.3em] text-accent uppercase">{hero.eyebrow}</p>
-	{/if}
-	<h1 class="mx-auto mt-6 max-w-3xl font-display text-4xl leading-tight font-semibold sm:text-6xl">
-		{hero?.headline ?? 'I build digital things that matter.'}
-	</h1>
-	<p class="mx-auto mt-6 max-w-xl text-paper/70">
-		{hero?.description ??
-			'Software engineering student exploring full-stack development, AI automation, cybersecurity, and technology-driven impact.'}
-	</p>
-	<div class="mt-10 flex flex-wrap justify-center gap-4">
-		{#if hero?.primaryCtaText}
-			<a
-				href={hero.primaryCtaUrl ?? '/work'}
-				class="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-ink"
+<section class="relative isolate border-b border-white/10" aria-labelledby="hero-heading">
+	<div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+		<div
+			class="absolute top-0 right-0 h-full w-full bg-[radial-gradient(ellipse_at_75%_40%,var(--color-accent)_0%,transparent_65%)] opacity-[0.08]"
+		></div>
+	</div>
+	<div
+		class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-14 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-24"
+	>
+		<div class="min-w-0">
+			{#if data.profile?.profileImage}
+				<img
+					src={data.profile.profileImage}
+					alt="La Yaung Htut"
+					width="72"
+					height="72"
+					class="mb-6 h-18 w-18 rounded-full border border-white/15 object-cover"
+				/>
+			{/if}
+			{#if hero?.eyebrow}
+				<p class="font-mono text-xs tracking-[0.3em] text-accent uppercase">{hero.eyebrow}</p>
+			{/if}
+			<h1
+				id="hero-heading"
+				class="mt-5 max-w-2xl font-display text-5xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl"
 			>
-				{hero.primaryCtaText}
-			</a>
-		{/if}
-		{#if hero?.secondaryCtaText}
-			<a
-				href={hero.secondaryCtaUrl ?? '/contact'}
-				class="rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-paper"
+				{hero?.headline ?? 'I build digital things that matter.'}
+			</h1>
+			<p class="mt-6 max-w-lg text-base leading-relaxed text-paper/70 sm:text-lg">
+				{hero?.description ??
+					'Software engineering student exploring full-stack development, AI automation, cybersecurity, and technology-driven impact.'}
+			</p>
+			<div class="mt-8 flex flex-wrap gap-3">
+				{#if hero?.primaryCtaText}
+					<a
+						href={hero.primaryCtaUrl ?? '/work'}
+						class="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-ink transition hover:bg-accent-strong"
+					>
+						{hero.primaryCtaText}
+					</a>
+				{/if}
+				{#if hero?.secondaryCtaText}
+					<a
+						href={hero.secondaryCtaUrl ?? '/contact'}
+						class="rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-paper transition hover:border-accent/50 hover:bg-accent/5"
+					>
+						{hero.secondaryCtaText}
+					</a>
+				{/if}
+			</div>
+		</div>
+		<section class="min-w-0" aria-labelledby="universe-heading">
+			<h2
+				id="universe-heading"
+				class="mb-6 text-center font-mono text-xs tracking-[0.25em] text-paper/50 uppercase"
 			>
-				{hero.secondaryCtaText}
-			</a>
-		{/if}
+				The Digital Universe
+			</h2>
+			<div class="px-2 sm:px-0">
+				<DigitalUniverse />
+			</div>
+		</section>
 	</div>
 </section>
 
-<!-- DIGITAL UNIVERSE -->
-<section class="border-y border-white/10 bg-ink-soft/40 py-20" aria-labelledby="universe-heading">
-	<h2
-		id="universe-heading"
-		class="text-center font-display text-sm tracking-[0.3em] text-paper/50 uppercase"
-	>
-		The Digital Universe
-	</h2>
-	<div class="mt-10">
-		<DigitalUniverse />
-	</div>
-</section>
+<!-- SELECTED WORK -->
+{#if data.featuredProjects.length > 0}
+	<section class="mx-auto max-w-6xl px-6 py-20" aria-labelledby="work-heading">
+		<h2 id="work-heading" class="font-display text-2xl font-semibold">Selected work</h2>
+		<div class="mt-8 space-y-6">
+			{#each data.featuredProjects as project (project.id)}
+				<a
+					href={`/work/${project.slug}`}
+					class="group block rounded-2xl border border-white/10 p-8 transition hover:border-accent/50"
+				>
+					<div class="flex items-baseline justify-between gap-4">
+						<h3 class="font-display text-xl font-semibold group-hover:text-accent">
+							{project.title}
+						</h3>
+						{#if project.projectNumber}
+							<span class="font-mono text-xs text-paper/40">{project.projectNumber}</span>
+						{/if}
+					</div>
+					<p class="mt-3 max-w-2xl text-paper/70">{project.shortDescription}</p>
+					{#if project.technologies.length > 0}
+						<ul class="mt-4 flex flex-wrap gap-2">
+							{#each project.technologies as pt (pt.technologyId)}
+								<li class="rounded-full border border-white/10 px-3 py-1 text-xs text-paper/60">
+									{pt.technology.name}
+								</li>
+							{/each}
+						</ul>
+					{/if}
+				</a>
+			{/each}
+		</div>
+	</section>
+{/if}
 
 <!-- GITHUB BRAIN -->
 {#if data.graph}
@@ -132,40 +178,6 @@
 		</div>
 	</div>
 </section>
-
-<!-- SELECTED WORK -->
-{#if data.featuredProjects.length > 0}
-	<section class="mx-auto max-w-6xl px-6 py-20" aria-labelledby="work-heading">
-		<h2 id="work-heading" class="font-display text-2xl font-semibold">Selected work</h2>
-		<div class="mt-8 space-y-6">
-			{#each data.featuredProjects as project (project.id)}
-				<a
-					href={`/work/${project.slug}`}
-					class="group block rounded-2xl border border-white/10 p-8 transition hover:border-accent/50"
-				>
-					<div class="flex items-baseline justify-between gap-4">
-						<h3 class="font-display text-xl font-semibold group-hover:text-accent">
-							{project.title}
-						</h3>
-						{#if project.projectNumber}
-							<span class="font-mono text-xs text-paper/40">{project.projectNumber}</span>
-						{/if}
-					</div>
-					<p class="mt-3 max-w-2xl text-paper/70">{project.shortDescription}</p>
-					{#if project.technologies.length > 0}
-						<ul class="mt-4 flex flex-wrap gap-2">
-							{#each project.technologies as pt (pt.technologyId)}
-								<li class="rounded-full border border-white/10 px-3 py-1 text-xs text-paper/60">
-									{pt.technology.name}
-								</li>
-							{/each}
-						</ul>
-					{/if}
-				</a>
-			{/each}
-		</div>
-	</section>
-{/if}
 
 <!-- WHAT I BELIEVE -->
 {#if data.values.length > 0}
