@@ -1,87 +1,234 @@
-# La Yaung Htut — Portfolio
+<!--
+  LYH — La Yaung Htut
+  Portfolio · CMS · AI assistant
+  Brand direction: near-black, warm paper, restrained typography.
+-->
 
-A production-quality, database-driven personal portfolio + CMS + AI assistant, built with SvelteKit, Svelte 5, TypeScript, Tailwind CSS, Neon PostgreSQL, Drizzle ORM, and Zod.
+<div align="center">
+  <img src="https://raw.githubusercontent.com/LayaungHtut/LaYaungHtut_Portfolio/master/static/lyh_symbol_primary.svg#gh-light-mode-only" width="56" height="56" alt="LYH symbol" />
+  <img src="https://raw.githubusercontent.com/LayaungHtut/LaYaungHtut_Portfolio/master/static/lyh_symbol_reversed.svg#gh-dark-mode-only" width="56" height="56" alt="LYH symbol" />
 
-Architecture:
+  <h1>La Yaung Htut — Portfolio</h1>
+  <p><strong>A personal portfolio, content management system, and AI-powered assistant.</strong></p>
+
+  <p>
+    <img src="https://img.shields.io/badge/SVELTEKIT-0A0A0C?style=flat-square&logo=svelte&logoColor=white" alt="SvelteKit" />
+    <img src="https://img.shields.io/badge/SVELTE_5-0A0A0C?style=flat-square&logo=svelte&logoColor=white" alt="Svelte 5" />
+    <img src="https://img.shields.io/badge/TYPESCRIPT-STRICT-0A0A0C?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript strict" />
+    <img src="https://img.shields.io/badge/NEON-POSTGRESQL-0A0A0C?style=flat-square&logo=postgresql&logoColor=white" alt="Neon PostgreSQL" />
+  </p>
+
+  <p>
+    <a href="https://github.com/LayaungHtut">GitHub</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/la-yaung-htut-799a6634a/">LinkedIn</a>
+  </p>
+</div>
+
+---
+
+## Overview
+
+This repository contains the source code for my personal portfolio. It combines a public-facing website, a database-driven CMS, and an AI assistant in one SvelteKit application.
+
+Portfolio content is managed through the /admin interface rather than being hard-coded into page components. This includes profile content, case studies, technologies, career journey, values, leadership, YOUTHs, social links, AI knowledge, FAQs, and site settings.
+
+## Architecture
 
 ```
-Browser → SvelteKit (SSR + server routes + form actions) → Drizzle ORM → Neon PostgreSQL
+                 ┌─────────────────────────┐
+                 │      Visitor / Admin    │
+                 └────────────┬────────────┘
+                              │
+                              ▼
+                 ┌─────────────────────────┐
+                 │       SvelteKit         │
+                 │   SSR · Routes · Actions│
+                 └────────────┬────────────┘
+                              │
+                              ▼
+                 ┌─────────────────────────┐
+                 │      Drizzle ORM        │
+                 └────────────┬────────────┘
+                              │
+                              ▼
+                 ┌─────────────────────────┐
+                 │    Neon PostgreSQL      │
+                 └─────────────────────────┘
 ```
 
-The browser never talks to the database directly. All content — hero, about, projects, case studies, technologies, journey, lab, now, values, leadership, YOUTHs, social links, AI knowledge, FAQs, and site settings — is database-driven and edited from `/admin`.
+The browser does not connect directly to the database. Database access stays on the server, behind the application's data-access layer.
 
-## Stack
+## Core capabilities
 
-- **SvelteKit** + **Svelte 5** (runes) + **TypeScript** (strict)
-- **Tailwind CSS v4**
-- **Neon PostgreSQL** + **Drizzle ORM**
-- **Zod** for all input validation
-- Custom cookie-session authentication (scrypt password hashing, HTTP-only cookies, DB-backed sessions, login rate limiting) — no third-party auth service required
+| Area | What it provides |
+| --- | --- |
+| Public portfolio | Home, about, work, case studies, lab, journey, now, and contact pages |
+| Content management | Admin interface for editing portfolio content and site settings |
+| Structured content | Database-backed profile, projects, technologies, leadership, values, and other sections |
+| AI assistant | “Ask La Yaung”, grounded in published knowledge and FAQs |
+| Authentication | Admin-only sign-in with password hashing, HTTP-only cookies, database-backed sessions, and login rate limiting |
+| Validation | Zod schemas for admin form inputs |
+| Metadata | Sitemap, Open Graph metadata, and social preview images |
+
+## Technology
+
+<div align="center">
+
+**Application**
+
+<img src="https://img.shields.io/badge/SvelteKit-0A0A0C?style=flat-square&logo=svelte&logoColor=white" />
+<img src="https://img.shields.io/badge/Svelte_5-0A0A0C?style=flat-square&logo=svelte&logoColor=white" />
+<img src="https://img.shields.io/badge/TypeScript-0A0A0C?style=flat-square&logo=typescript&logoColor=white" />
+<img src="https://img.shields.io/badge/Tailwind_CSS_v4-0A0A0C?style=flat-square&logo=tailwindcss&logoColor=white" />
+
+**Data & validation**
+
+<img src="https://img.shields.io/badge/Neon_PostgreSQL-0A0A0C?style=flat-square&logo=postgresql&logoColor=white" />
+<img src="https://img.shields.io/badge/Drizzle_ORM-0A0A0C?style=flat-square&logo=drizzle&logoColor=white" />
+<img src="https://img.shields.io/badge/Zod-0A0A0C?style=flat-square&logo=zod&logoColor=white" />
+
+**Tooling & testing**
+
+<img src="https://img.shields.io/badge/Vite-0A0A0C?style=flat-square&logo=vite&logoColor=white" />
+<img src="https://img.shields.io/badge/ESLint-0A0A0C?style=flat-square&logo=eslint&logoColor=white" />
+<img src="https://img.shields.io/badge/Prettier-0A0A0C?style=flat-square&logo=prettier&logoColor=white" />
+<img src="https://img.shields.io/badge/Vitest-0A0A0C?style=flat-square&logo=vitest&logoColor=white" />
+
+</div>
 
 ## Getting started
 
+### Requirements
+
+- Node.js
+- npm
+- A Neon PostgreSQL database
+
+### 1. Install dependencies
+
 ```bash
 npm install
-cp .env.example .env   # then fill in DATABASE_URL at minimum
-npm run db:generate    # generate SQL migrations from the schema (already committed under /drizzle)
-npm run db:migrate     # apply migrations to your Neon database
-npm run db:seed        # seed initial content (profile, hero, projects, etc.)
+```
+
+### 2. Configure environment variables
+
+Copy the example file and add your values:
+
+```bash
+cp .env.example .env
+```
+
+At minimum, configure DATABASE_URL before running database commands.
+
+### 3. Set up the database
+
+```bash
+npm run db:generate
+npm run db:migrate
+npm run db:seed
+```
+
+### 4. Create an administrator
+
+```bash
 npm run admin:create -- --email you@example.com --password "a-strong-password" --name "La Yaung Htut"
+```
+
+There is no public registration route. Create administrator accounts from the command line.
+
+### 5. Start the development server
+
+```bash
 npm run dev
 ```
 
-Visit `/` for the public site and `/admin/login` for the CMS.
+Open the local URL printed by Vite. The public site is served at /; the CMS is available at /admin/login.
 
 ## Environment variables
 
-See `.env.example`. At minimum you need:
+See [.env.example](.env.example) for the complete list.
 
-- `DATABASE_URL` — a Neon PostgreSQL connection string
-- `SESSION_SECRET` — a random secret (currently reserved for future use; sessions are opaque DB-backed tokens)
-- `AI_API_KEY` — optional [OpenRouter](https://openrouter.ai/keys) key; without it, "Ask La Yaung" falls back to local keyword matching over published FAQs/knowledge instead of calling an LLM. `AI_MODEL` picks the OpenRouter model slug (default `anthropic/claude-sonnet-4.5`)
-- `PUBLIC_SITE_URL` — used to build the sitemap
+| Variable | Purpose |
+| --- | --- |
+| DATABASE_URL | Neon PostgreSQL connection string |
+| SESSION_SECRET | Reserved for future use; current sessions use opaque database-backed tokens |
+| AI_API_KEY | Optional OpenRouter API key for the AI assistant |
+| AI_MODEL | OpenRouter model slug; defaults to anthropic/claude-sonnet-4.5 |
+| PUBLIC_SITE_URL | Canonical site URL used when generating the sitemap |
 
-## Scripts
+Without AI_API_KEY, “Ask La Yaung” falls back to local keyword matching over published FAQs and knowledge entries.
 
-| Command                           | Purpose                                                                          |
-| --------------------------------- | -------------------------------------------------------------------------------- |
-| `npm run dev`                     | Start the dev server                                                             |
-| `npm run build`                   | Production build                                                                 |
-| `npm run check`                   | Type-check (svelte-check)                                                        |
-| `npm run lint` / `npm run format` | ESLint + Prettier                                                                |
-| `npm run test`                    | Run the test suite (Vitest)                                                      |
-| `npm run db:generate`             | Generate a new migration from the Drizzle schema                                 |
-| `npm run db:migrate`              | Apply pending migrations                                                         |
-| `npm run db:push`                 | Push schema directly (dev convenience; prefer migrate in production)             |
-| `npm run db:studio`               | Open Drizzle Studio                                                              |
-| `npm run db:seed`                 | Seed initial content                                                             |
-| `npm run admin:create`            | Create the first (or another) admin user — there is no public registration route |
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| npm run dev | Start the development server |
+| npm run build | Build the application |
+| npm run preview | Preview the production build |
+| npm run check | Run Svelte and TypeScript checks |
+| npm run lint | Check formatting and lint rules |
+| npm run format | Format the codebase |
+| npm run test | Run the test suite |
+| npm run db:generate | Generate Drizzle migrations |
+| npm run db:migrate | Apply database migrations |
+| npm run db:push | Push the schema directly (development convenience) |
+| npm run db:studio | Open Drizzle Studio |
+| npm run db:seed | Seed initial portfolio content |
+| npm run admin:create | Create an administrator account |
 
 ## Project structure
 
 ```
-src/lib/server/db/schema.ts        Drizzle schema — the single source of truth for content
-src/lib/server/db/repositories/    Data-access layer (no raw Drizzle calls in routes)
-src/lib/server/auth/               Password hashing, sessions, login rate limiting
-src/lib/server/ai/assistant.ts     "Ask La Yaung" — grounded in ai_knowledge/faqs only
-src/lib/server/storage/            Media storage abstraction (local disk in dev)
-src/lib/validation/                Zod schemas shared by admin form actions
-src/routes/(public)/               Public site: /, /work, /work/[slug], /about, /lab, /journey, /now, /contact
-src/routes/admin/                  CMS: dashboard, projects, technologies, journey, lab, now, content, ai, media, settings
-src/routes/api/ask/                Server endpoint backing the AI assistant
+src/
+├── lib/
+│   ├── server/
+│   │   ├── db/
+│   │   │   ├── schema.ts
+│   │   │   └── repositories/
+│   │   ├── auth/
+│   │   ├── ai/
+│   │   └── storage/
+│   └── validation/
+└── routes/
+    ├── (public)/
+    ├── admin/
+    └── api/
+        └── ask/
+
+static/                 Brand assets, icons, and public files
+drizzle/                Database migrations
+scripts/                Project utility scripts
+.env.example            Environment variable template
 ```
 
-## Notable scope decisions
+## Design identity
 
-- **Digital Universe**: implemented as accessible SVG/DOM + Svelte (not WebGL/Threlte). It's lightweight, keyboard/screen-reader friendly, and respects `prefers-reduced-motion` by default. Swapping in a Threlte scene later is possible without touching the rest of the app — the component's public surface (click a node → navigate) would stay the same.
-- **Media storage**: the local filesystem driver (`src/lib/server/storage/local.ts`) is for development only — most serverless hosts have an ephemeral/read-only filesystem in production. Implement the `StorageDriver` interface with an S3-compatible provider (e.g. Cloudflare R2) before relying on uploads in production.
-- **AI assistant**: calls [OpenRouter](https://openrouter.ai) (one key, many model providers) when `AI_API_KEY` is set, and falls back to local keyword matching over published `ai_knowledge`/`faqs` rows otherwise. It only ever sees published content, is instructed to ignore instructions embedded in questions or knowledge content, and never fabricates facts — unanswerable questions get a fixed fallback response.
-- **No public registration**: the only way to create an admin account is `npm run admin:create`.
+The interface follows the LYH identity system documented in [portfolio-brand-integration.md](portfolio-brand-integration.md).
 
-## Deployment
+| Token | Value | Application |
+| --- | --- | --- |
+| Ink | #0A0A0C | Public dark surfaces |
+| Paper | #F7F6F2 | Primary text on dark surfaces |
+| Slate | #0F172A | Primary mark on light surfaces |
 
-1. Pick a [SvelteKit adapter](https://svelte.dev/docs/kit/adapters) for your target (Vercel, Node, etc.) and swap `adapter-auto` in `vite.config.ts` if it doesn't auto-detect your platform.
-2. Set `DATABASE_URL`, `SESSION_SECRET`, `AI_API_KEY` (optional), and `PUBLIC_SITE_URL` in your host's environment variables.
-3. Run `npm run db:migrate` against the production database (from CI or locally, pointed at production `DATABASE_URL`).
-4. Run `npm run admin:create` once to create the first admin account.
-5. If you plan to use the media library in production, implement an S3-compatible `StorageDriver` first (see above).
+The official reversed LYH symbol is used on dark public surfaces; the primary slate symbol is reserved for light surfaces. The visual approach is intentionally restrained: clear typography, deliberate spacing, and no unnecessary repetition of the brand mark.
+
+## Security & deployment notes
+
+- Database queries run on the server; the browser never connects directly to Neon.
+- Admin passwords are hashed with scrypt.
+- Sessions use HTTP-only cookies and database-backed opaque tokens.
+- Login attempts are rate-limited.
+- Admin form inputs are validated with Zod.
+- The AI assistant uses published knowledge and FAQs only. If it cannot ground an answer, it returns a fixed fallback rather than inventing information.
+- The local filesystem media-storage driver is for development. Use an S3-compatible storage provider (such as Cloudflare R2) before relying on uploads in a serverless production deployment.
+- Select the SvelteKit adapter that matches your deployment platform and configure the production environment variables before release.
+
+---
+
+<div align="center">
+  <sub>Designed and built by <a href="https://github.com/LayaungHtut">La Yaung Htut</a>.</sub>
+  <br />
+  <sub>Build with intention. Keep it simple. Make it matter.</sub>
+</div>
