@@ -6,6 +6,7 @@ import { users } from '$lib/server/db/schema';
 import { loginSchema } from '$lib/validation/auth';
 import { verifyPassword } from '$lib/server/auth/password';
 import { createSession, setSessionCookie } from '$lib/server/auth/session';
+import { verifyTotp } from '$lib/server/auth/totp';
 import { isRateLimited, recordLoginAttempt } from '$lib/server/auth/rateLimit';
 import { logActivity } from '$lib/server/activity';
 
@@ -22,7 +23,7 @@ export const actions: Actions = {
 			return fail(400, { message: 'Enter a valid email and password.', email: formData.email });
 		}
 
-		const { email, password } = parsed.data;
+		const { email, password, code } = parsed.data;
 		const identifier = `${email}:${getClientAddress()}`;
 
 		if (await isRateLimited(identifier)) {
@@ -40,6 +41,16 @@ export const actions: Actions = {
 		// Constant-shape error to avoid leaking which part (email/password) was wrong.
 		if (!user || !valid) {
 			return fail(400, { message: 'Invalid email or password.', email });
+		}
+
+		// Password alone is not enough once an account has a second factor.
+		if (user.totpSecret && !verifyTotp(user.totpSecret, code)) {
+			return fail(400, {
+				message: code
+					? 'That authenticator code is wrong or expired.'
+					: 'Enter the 6-digit code from your authenticator app.',
+				email
+			});
 		}
 
 		const token = await createSession(user.id);

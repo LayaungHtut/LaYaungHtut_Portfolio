@@ -7,13 +7,9 @@ import { getStorageDriver } from '$lib/server/storage';
 import { logActivity } from '$lib/server/activity';
 
 const MAX_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
-const ALLOWED_TYPES = new Set([
-	'image/png',
-	'image/jpeg',
-	'image/webp',
-	'image/gif',
-	'image/svg+xml'
-]);
+// No SVG: it is an active document, and one served from this origin can run
+// scripts with the admin session's cookies.
+const ALLOWED_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif']);
 
 export const load: PageServerLoad = async () => {
 	const items = await db.select().from(media).orderBy(desc(media.createdAt));

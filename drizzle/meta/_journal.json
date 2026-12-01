@@ -22,6 +22,13 @@
       "when": 1792255242923,
       "tag": "0002_github_readme",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795166879492,
+      "tag": "0003_slow_magus",
+      "breakpoints": true
     }
   ]
 }

@@ -67,6 +67,8 @@ export const users = pgTable(
 		id: serial('id').primaryKey(),
 		email: varchar('email', { length: 255 }).notNull(),
 		passwordHash: text('password_hash').notNull(),
+		// Base32 TOTP secret; null means this account has no second factor yet.
+		totpSecret: text('totp_secret'),
 		name: varchar('name', { length: 255 }).notNull(),
 		role: roleEnum('role').notNull().default('editor'),
 		createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),

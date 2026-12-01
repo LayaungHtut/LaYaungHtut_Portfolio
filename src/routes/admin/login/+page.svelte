@@ -45,6 +45,23 @@
 				/>
 			</div>
 
+			<div>
+				<label for="code" class="block text-sm font-medium text-gray-700">
+					Authenticator code
+					<span class="font-normal text-gray-400">(if 2FA is enabled)</span>
+				</label>
+				<input
+					id="code"
+					name="code"
+					type="text"
+					inputmode="numeric"
+					autocomplete="one-time-code"
+					maxlength="6"
+					placeholder="123456"
+					class="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm tracking-widest"
+				/>
+			</div>
+
 			<label class="flex items-center gap-2 text-sm text-gray-600">
 				<input type="checkbox" name="remember" class="rounded border-gray-300" />
 				Remember me

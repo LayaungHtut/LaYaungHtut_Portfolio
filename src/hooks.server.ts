@@ -1,5 +1,6 @@
 import type { Handle } from '@sveltejs/kit';
-import { redirect } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
+import { canAccessAdminPath } from '$lib/adminAccess';
 import { sequence } from '@sveltejs/kit/hooks';
 import {
 	SESSION_COOKIE_NAME,
@@ -46,11 +47,24 @@ const handleAdminGuard: Handle = async ({ event, resolve }) => {
 		if (!event.locals.user) {
 			throw redirect(303, `/admin/login?redirectTo=${encodeURIComponent(event.url.pathname)}`);
 		}
-		// Both 'admin' and 'editor' may reach the dashboard; individual actions
-		// perform their own finer-grained role checks server-side.
+		// Both 'admin' and 'editor' may reach the dashboard; admin-only areas
+		// (settings, GitHub integration) are gated here, for loads and actions alike.
+		if (!canAccessAdminPath(event.locals.user.role, event.url.pathname)) {
+			throw error(403, 'Admins only.');
+		}
 	}
 
 	return resolve(event);
 };
 
-export const handle: Handle = sequence(handleAuth, handleAdminGuard);
+/** Baseline response headers. nosniff matters most: it stops a file in /uploads
+ * from being re-interpreted as HTML and running as script on this origin. */
+const handleSecurityHeaders: Handle = async ({ event, resolve }) => {
+	const response = await resolve(event);
+	response.headers.set('X-Content-Type-Options', 'nosniff');
+	response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+	response.headers.set('X-Frame-Options', 'DENY');
+	return response;
+};
+
+export const handle: Handle = sequence(handleSecurityHeaders, handleAuth, handleAdminGuard);

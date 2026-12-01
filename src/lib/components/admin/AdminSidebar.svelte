@@ -1,5 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { canAccessAdminPath } from '$lib/adminAccess';
+
+	let { role = '' }: { role?: string } = $props();
 
 	const sections = [
 		{
@@ -35,6 +38,12 @@
 		}
 	];
 
+	const visibleSections = $derived(
+		sections
+			.map((s) => ({ ...s, items: s.items.filter((i) => canAccessAdminPath(role, i.href)) }))
+			.filter((s) => s.items.length > 0)
+	);
+
 	function isActive(href: string) {
 		return href === '/admin' ? page.url.pathname === '/admin' : page.url.pathname.startsWith(href);
 	}
@@ -56,7 +65,7 @@
 		<span>Portfolio CMS</span>
 	</a>
 
-	{#each sections as section (section.label)}
+	{#each visibleSections as section (section.label)}
 		<div>
 			<p class="px-2 text-xs font-semibold tracking-wide text-gray-400 uppercase">
 				{section.label}
