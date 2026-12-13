@@ -106,9 +106,25 @@
 					class="group block rounded-2xl border border-white/10 p-8 transition hover:border-accent/50"
 				>
 					<div class="flex items-baseline justify-between gap-4">
-						<h3 class="font-display text-xl font-semibold group-hover:text-accent">
-							{project.title}
-						</h3>
+						<div class="flex flex-wrap items-center gap-2.5">
+							<h3 class="font-display text-xl font-semibold group-hover:text-accent">
+								{project.title}
+							</h3>
+							{#if project.status === 'in-progress'}
+								<span
+									class="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] text-accent"
+								>
+									<span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+									Building now
+								</span>
+							{:else if project.category}
+								<span
+									class="rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-[11px] text-paper/50"
+								>
+									{project.category}
+								</span>
+							{/if}
+						</div>
 						{#if project.projectNumber}
 							<span class="font-mono text-xs text-paper/40">{project.projectNumber}</span>
 						{/if}

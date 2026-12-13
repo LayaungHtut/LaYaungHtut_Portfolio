@@ -30,7 +30,24 @@
 	<a href="/work" class="text-sm text-paper/50 hover:text-accent">← Back to work</a>
 
 	<header class="mt-6">
-		<div class="flex items-baseline justify-between gap-4">
+		<div class="flex flex-wrap items-center gap-2.5">
+			{#if p.status === 'in-progress'}
+				<span
+					class="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-3 py-0.5 font-mono text-xs text-accent"
+				>
+					<span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+					Building now
+				</span>
+			{/if}
+			{#if p.category}
+				<span
+					class="rounded-full border border-white/10 px-3 py-0.5 font-mono text-xs text-paper/60"
+				>
+					{p.category}
+				</span>
+			{/if}
+		</div>
+		<div class="mt-3 flex items-baseline justify-between gap-4">
 			<h1 class="font-display text-4xl font-semibold">{p.title}</h1>
 			{#if p.projectNumber}<span class="font-mono text-sm text-paper/40">{p.projectNumber}</span
 				>{/if}
@@ -41,17 +58,20 @@
 			{#if p.githubUrl}
 				<a
 					href={p.githubUrl}
-					class="rounded-full border border-white/20 px-4 py-2 text-sm"
-					rel="noopener">GitHub</a
+					target="_blank"
+					rel="noopener noreferrer"
+					class="rounded-full border border-white/20 px-4 py-2 text-sm transition hover:border-accent/50 hover:text-accent"
+					>GitHub ↗</a
 				>
 			{/if}
 			{#if p.liveUrl}
 				<a
 					href={p.liveUrl}
-					class="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-ink"
-					rel="noopener"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-ink transition hover:bg-accent-strong"
 				>
-					Live demo
+					Live site ↗
 				</a>
 			{/if}
 		</div>
