@@ -3,6 +3,7 @@
 	import Footer from '$lib/components/Footer.svelte';
 	import AskLaYaung from '$lib/components/AskLaYaung.svelte';
 	import CustomCursor from '$lib/components/CustomCursor.svelte';
+	import LoadingScreen from '$lib/components/LoadingScreen.svelte';
 
 	let { data, children } = $props();
 </script>
@@ -10,6 +11,8 @@
 <svelte:head>
 	<meta property="og:site_name" content="La Yaung Htut" />
 </svelte:head>
+
+<LoadingScreen />
 
 <div class="flex min-h-screen flex-col bg-ink text-paper">
 	<a
